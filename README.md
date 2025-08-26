@@ -1,36 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechStore - MVP Ecommerce
 
-## Getting Started
+Un MVP de ecommerce moderno desarrollado con Next.js 14, TypeScript y las mejores prácticas de desarrollo web.
 
-First, run the development server:
+## 🚀 Características
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Frontend Moderno**: Next.js 14 con App Router y TypeScript
+- **Estilos**: TailwindCSS + shadcn/ui para componentes reutilizables
+- **Animaciones**: Framer Motion para transiciones suaves
+- **Estado Global**: Zustand para manejo ligero del carrito de compras
+- **Data Fetching**: React Query (TanStack Query) preparado para APIs
+- **SEO**: Configuración básica con metadatos dinámicos
+- **Responsive**: Diseño completamente responsivo
+
+## 📦 Tecnologías Utilizadas
+
+- **Framework**: Next.js 14 (App Router)
+- **Lenguaje**: TypeScript
+- **Estilos**: TailwindCSS + shadcn/ui
+- **Animaciones**: Framer Motion
+- **Estado**: Zustand
+- **Data Fetching**: TanStack Query
+- **Validación**: Zod + React Hook Form (preparado)
+- **Autenticación**: NextAuth.js (preparado)
+- **Iconos**: Lucide React
+
+## 🛠️ Instalación y Configuración
+
+1. **Clonar el repositorio**
+   ```bash
+   git clone <url-del-repositorio>
+   cd dropshiping-mvp
+   ```
+
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Ejecutar en modo desarrollo**
+   ```bash
+   npm run dev
+   ```
+
+4. **Abrir en el navegador**
+   ```
+   http://localhost:3000
+   ```
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── app/                    # App Router de Next.js
+│   ├── page.tsx           # Página principal
+│   ├── products/          # Listado de productos
+│   ├── product/[id]/      # Detalle de producto
+│   ├── cart/              # Carrito de compras (pendiente)
+│   ├── checkout/          # Proceso de checkout (pendiente)
+│   └── auth/              # Autenticación (pendiente)
+├── components/
+│   ├── layout/            # Navbar, Footer
+│   ├── products/          # ProductCard y componentes relacionados
+│   └── ui/                # Componentes base de shadcn/ui
+├── data/
+│   └── products.ts        # Datos mock de productos
+├── store/
+│   └── cartStore.ts       # Store de Zustand para el carrito
+└── lib/
+    └── utils.ts           # Utilidades compartidas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Funcionalidades Implementadas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### ✅ Completado
+- [x] Configuración inicial de Next.js 14 + TypeScript
+- [x] Configuración de TailwindCSS + shadcn/ui
+- [x] Layout principal con Navbar y Footer
+- [x] Página principal con hero section y productos destacados
+- [x] Listado de productos con filtros y búsqueda
+- [x] Página de detalle de producto
+- [x] Carrito de compras con Zustand
+- [x] Datos mock de productos tecnológicos
+- [x] Diseño responsivo y animaciones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🚧 En Desarrollo
+- [ ] Página del carrito de compras
+- [ ] Proceso de checkout con formularios
+- [ ] Autenticación con NextAuth.js
+- [ ] Integración con React Query
+- [ ] Pasarela de pagos (simulada)
+- [ ] Optimización SEO avanzada
 
-## Learn More
+## 🎨 Diseño y UX
 
-To learn more about Next.js, take a look at the following resources:
+- **Colores**: Paleta moderna con azul y púrpura
+- **Tipografía**: Geist Sans para una apariencia limpia
+- **Componentes**: Sistema de diseño consistente con shadcn/ui
+- **Animaciones**: Transiciones suaves con Framer Motion
+- **Mobile-first**: Diseño completamente responsivo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛒 Funcionalidades del Carrito
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Agregar productos al carrito
+- Incrementar/decrementar cantidades
+- Persistencia en localStorage
+- Indicador visual en el navbar
+- Cálculo automático de totales
 
-## Deploy on Vercel
+## 📱 Productos Mock
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+El proyecto incluye 12 productos de tecnología de ejemplo:
+- Smartphones (iPhone, Samsung)
+- Laptops (MacBook, Dell)
+- Accesorios (AirPods, Mouse, Monitor)
+- Gaming (Nintendo Switch)
+- Wearables (Apple Watch)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔧 Comandos Disponibles
+
+```bash
+# Desarrollo
+npm run dev
+
+# Construcción para producción
+npm run build
+
+# Iniciar servidor de producción
+npm run start
+
+# Linting
+npm run lint
+```
+
+## 🚀 Próximos Pasos
+
+1. **Implementar carrito completo**: Página dedicada y componentes de checkout
+2. **Autenticación**: Login/registro con NextAuth.js y proveedores sociales
+3. **Formularios**: Checkout con React Hook Form + Zod
+4. **Backend**: Integración con APIs reales para productos y pedidos
+5. **Pagos**: Integración con Stripe, Mercado Pago o similar
+6. **Testing**: Tests unitarios y de integración
+7. **Deployment**: Configuración para Vercel o similar
+
+## 📄 Licencia
+
+Este proyecto es un MVP para fines educativos y de demostración.
+
+## 👨‍💻 Desarrollo
+
+Desarrollado con ❤️ usando las mejores prácticas de Next.js y React.
+
+---
+
+**Nota**: Este es un MVP (Producto Mínimo Viable) diseñado para demostrar las capacidades de la stack tecnológica. Para un entorno de producción, se recomienda implementar funcionalidades adicionales de seguridad, testing y optimización.
