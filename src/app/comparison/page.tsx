@@ -5,9 +5,9 @@ import { ArrowLeft, X, ShoppingCart, Eye, Check, X as XIcon } from 'lucide-react
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { useComparisonStore } from '@/store/comparisonStore'
-import { useCartStore } from '@/store/cartStore'
+import { useCartStore, Product } from '@/store/cartStore'
 import { useCommonToasts } from '@/components/ui/Toast'
 
 export default function ComparisonPage() {
@@ -45,7 +45,7 @@ export default function ComparisonPage() {
     )
   }
 
-  const handleAddToCart = (product: any) => {
+  const handleAddToCart = (product: Product) => {
     addItem(product)
     addedToCart(product.name)
   }
@@ -85,9 +85,9 @@ export default function ComparisonPage() {
   }
 
   // Obtener valores de características ficticias
-  const getFeatureValue = (product: any, feature: string) => {
+  const getFeatureValue = (product: Product, feature: string) => {
     // Valores ficticios para demostración
-    const mockSpecs: { [key: string]: { [key: string]: any } } = {
+    const mockSpecs: { [key: string]: { [key: string]: string | number | boolean } } = {
       '1': { // iPhone
         'Pantalla': '6.1" Super Retina XDR',
         'Procesador': 'A17 Pro',

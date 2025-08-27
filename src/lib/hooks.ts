@@ -180,7 +180,7 @@ export function usePerformanceMonitor(componentName: string) {
 }
 
 // Memoization helper
-export function useMemoizedCallback<T extends (...args: any[]) => any>(
+export function useMemoizedCallback<T extends (...args: unknown[]) => unknown>(
   callback: T,
   deps: React.DependencyList
 ): T {

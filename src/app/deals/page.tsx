@@ -133,7 +133,7 @@ export default function DealsPage() {
                   key={filter.id}
                   variant={filterType === filter.id ? 'default' : 'ghost'}
                   size="sm"
-                  onClick={() => setFilterType(filter.id as any)}
+                  onClick={() => setFilterType(filter.id as 'all' | 'flash' | 'clearance' | 'bundle')}
                   className={`mr-2 last:mr-0 ${
                     filterType === filter.id 
                       ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white' 

@@ -8,35 +8,53 @@ import Link from 'next/link'
 import { ArrowLeft, Star, ShoppingCart, Heart, Share2, Truck, Shield, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { useCartStore } from '@/store/cartStore'
+import { useCartStore, Product } from '@/store/cartStore'
 import { useBrowsingHistoryStore } from '@/store/browsingHistoryStore'
 import { getProductById } from '@/data/products'
 import { RelatedProducts } from '@/components/products/RelatedProducts'
 
 interface ProductDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default function ProductDetailPage({ params }: ProductDetailPageProps) {
   const [quantity, setQuantity] = useState(1)
   const [selectedImage, setSelectedImage] = useState(0)
+  const [productId, setProductId] = useState<string | null>(null)
+  const [product, setProduct] = useState<Product | null>(null)
   const { addItem } = useCartStore()
   const { addToHistory } = useBrowsingHistoryStore()
   
-  const product = getProductById(params.id)
+  useEffect(() => {
+    const getParams = async () => {
+      const resolvedParams = await params
+      setProductId(resolvedParams.id)
+    }
+    getParams()
+  }, [params])
   
-  if (!product) {
-    notFound()
-  }
-
-  // Agregar al historial cuando se carga la página
+  useEffect(() => {
+    if (productId) {
+      const foundProduct = getProductById(productId)
+      setProduct(foundProduct || null)
+    }
+  }, [productId])
+  
   useEffect(() => {
     if (product) {
       addToHistory(product)
     }
   }, [product, addToHistory])
+  
+  if (!productId) {
+    return <div>Loading...</div>
+  }
+  
+  if (!product) {
+    notFound()
+  }
 
   // Mock de imágenes adicionales (en un caso real vendrían de la API)
   const images = [
